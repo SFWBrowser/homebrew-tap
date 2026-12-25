@@ -1,6 +1,6 @@
 cask "sfw-browser" do
-  version "0.9.0"
-  sha256 "ab7c2173085899eff6866a72d443283ed886f9b0e3c970ba4290d8ff4a30d6af"
+  version "0.10.0"
+  sha256 "8dfeb85d9e8949929a89c1d5749001daa309851c8dca49522388141fc20d6bfd"
 
   url "https://github.com/SFWBrowser/SFW-Browser/releases/download/v#{version}/SFW-Browser-macOS-#{version}.zip"
   name "SFW Browser"
