@@ -2,8 +2,7 @@ cask "sfw-browser" do
   version "0.9.0"
   sha256 "ab7c2173085899eff6866a72d443283ed886f9b0e3c970ba4290d8ff4a30d6af"
 
-  url "https://github.com/SFWBrowser/SFW-Browser/releases/download/v#{version}/SFW-Browser-macOS-#{version}.zip",
-      verified: "github.com/SFWBrowser/SFW-Browser/"
+  url "https://github.com/SFWBrowser/SFW-Browser/releases/download/v#{version}/SFW-Browser-macOS-#{version}.zip"
   name "SFW Browser"
   desc "Small see-through browser that hides with a panic key"
   homepage "https://sfwbrowser.vercel.app/"
@@ -16,12 +15,12 @@ cask "sfw-browser" do
   auto_updates true
   depends_on macos: :ventura
 
-  app "SFW Browser.app"
-
   # The app isn't notarized by Apple, so macOS would refuse to open it. The checksum above is what vouches for it.
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/SFW Browser.app"]
+  preflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{staged_path}}/SFW Browser.app"]
   end
+
+  app "SFW Browser.app"
 
   uninstall quit: "app.sfwb.browser"
 
