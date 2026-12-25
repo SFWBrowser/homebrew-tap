@@ -15,12 +15,12 @@ cask "sfw-browser" do
   auto_updates true
   depends_on macos: :ventura
 
+  app "SFW Browser.app"
+
   # The app isn't notarized by Apple, so macOS would refuse to open it. The checksum above is what vouches for it.
   preflight_steps do
     run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{staged_path}}/SFW Browser.app"]
   end
-
-  app "SFW Browser.app"
 
   uninstall quit: "app.sfwb.browser"
 
